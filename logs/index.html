@@ -1,66 +1,49 @@
-<!DOCTYPE html>
-<html lang="zh_CN">
-
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>版本更新记录</title>
-    <link rel="stylesheet" type="text/css" href="/static.css">
-    <link rel="stylesheet" type="text/css" href="styles.css">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-    <link rel="shortcut icon" href="/favicon.ico" >
+    <link rel="icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../static.css">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="../records.js"></script>
+    <script defer src="script.js"></script>
 </head>
-
 <body>
     <header>
         <div class="inner">
-            <a href="../" class="button">上一页</a>
+            <div>
+                <h1><a href="../"><i>有机化学</i>翻译企划</a></h1>
+                <p lang="en">Download the latest version of<br> <i>Organic Chemistry</i> in translation.</p>
+            </div>
+            <nav aria-label="网站导航">
+                <a href="../"><svg aria-hidden="true"><use href="../icons.svg#home"/></svg>返回首页</a>
+                <a href="../feedback/"><svg aria-hidden="true"><use href="../icons.svg#edit"/></svg>提交反馈</a>
+            </nav>
         </div>
     </header>
-
-    <div id="content-wrapper">
-        <div class="inner">
-            <section id="main-content">
-                <h2>版本更新记录</h2>
-				<p>更新记录将从20230920[2.9]开始记起，从前更新并未记录，非常抱歉。</p>
-				<div id="container">
-					<!-- 导航 -->
-					<nav id="nav">
-						<ul id="version-ul">
-						</ul>
-						<div id="compare-versions">
-							<div>
-								<select id="old-version">
-									<option value="0">早期版本</option>
-								</select>
-							</div>
-							<div>
-								<label><i class="fas fa-angle-double-right"></i></label>
-								<select id="new-version"></select>
-							</div>
-						</div>
-						<div id="toggle">
-							<label for="show-all-updates">Show Non-Severe Updates</label>
-							<input type="checkbox" id="show-all-updates" checked>
-						</div>
-					</nav>
-					
-					<hr>
-					
-					<!-- update-log -->
-					<div id="update-log">
-					</div>
-				</div>
+    <main class="inner">
+        <h2>版本更新记录</h2>
+        <p class="muted">自 20230920 [2.9] 起记录。</p>
+        <div class="layout">
+            <aside>
+                <nav id="versions" aria-label="选择版本"></nav>
+                <h3>版本对比</h3>
+                <div class="range">
+                    <select id="from" aria-label="原版本"></select>
+                    <span aria-hidden="true">→</span>
+                    <select id="to" aria-label="目标版本"></select>
+                </div>
+                <label><input id="important" type="checkbox">只看重要修改</label>
+            </aside>
+            <section>
+                <div class="row headings">
+                    <span>类型</span><span>页码</span><span>原文</span><span></span><span>修改</span>
+                </div>
+                <div id="updates" aria-live="polite"></div>
             </section>
         </div>
-    </div>
-
-    <footer>
-        <!-- 添加页脚内容 -->
-    </footer>
-
-    <script src="script.js"></script>
+    </main>
 </body>
-
 </html>

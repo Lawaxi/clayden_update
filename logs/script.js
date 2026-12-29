@@ -1,216 +1,68 @@
-document.addEventListener("DOMContentLoaded", function () {
-    fetch("logs.json")
-        .then(response => response.json())
-        .then(data => {
-            const versions = Object.keys(data)
-                .sort((a, b) => a.localeCompare(b));
-            const versionUL = document.getElementById("version-ul");
+const from = document.querySelector('#from');
+const to = document.querySelector('#to');
+const versions = document.querySelector('#versions');
+const updates = document.querySelector('#updates');
+const important = document.querySelector('#important');
 
-            versions.forEach(version => {
-                const li = document.createElement("li");
-                const p = document.createElement("a");
-				p.textContent = version;
-				li.dataset.version = version;
-				li.appendChild(p);
-                li.addEventListener("click", () => {
-                    Array.from(versionUL.getElementsByTagName("li"))
-                        .forEach(b => b.classList.remove("selected"));
-                    li.classList.add("selected");
-                    displayUpdateLog(data, version);
-                });
-                versionUL.appendChild(li);
-            });
-			
-			//对比工具
-            const oldVersionSelect = document.getElementById("old-version");
-            const newVersionSelect = document.getElementById("new-version");
-
-            versions.forEach(version => {
-                const option1 = document.createElement("option");
-                option1.value = version;
-                option1.textContent = version;
-                oldVersionSelect.appendChild(option1);
-            });
-
-            oldVersionSelect.addEventListener("change", () => {
-                fillNewVersionSelect(versions, oldVersionSelect.value);
-
-                const newVersionOptions = newVersionSelect.getElementsByTagName("option");
-                if (newVersionOptions.length === 0) {
-                    const updateLogContainer = document.getElementById("update-log");
-                    Array.from(versionUL.getElementsByTagName("li"))
-                        .forEach(b => b.classList.remove("selected"));
-                    updateLogContainer.innerHTML = "";
-
-                } else if (newVersionOptions.length === 1) {
-                    newVersionSelect.selectedIndex = 0;
-                    const oldVersion = oldVersionSelect.value;
-                    const newVersion = newVersionSelect.value;
-                    Array.from(versionUL.getElementsByTagName("li"))
-                        .forEach(b => b.classList.remove("selected"));
-                    compareUpdateLog(data, oldVersion, newVersion);
-                }
-            });
-            newVersionSelect.addEventListener("change", () => {
-                Array.from(versionUL.getElementsByTagName("li"))
-                    .forEach(b => b.classList.remove("selected"));
-                compareUpdateLog(data, oldVersionSelect.value, newVersionSelect.value);
-            });
-            fillNewVersionSelect(versions, "0", data);
-            
-            //默认最后一版
-            const items = versionUL.getElementsByTagName("li");
-            if (items.length > 0) {
-                items[items.length - 1].click();
-            }
-        })
-        .catch(error => console.error("Error loading update log:", error));
-});
-
-function fillNewVersionSelect(versions, selectedVersion, data) {
-    const newVersionSelect = document.getElementById("new-version");
-    newVersionSelect.innerHTML = "";
-
-    let inRange = selectedVersion === "0";
-    versions.forEach(version => {
-        if (inRange) {
-            const option = document.createElement("option");
-            option.value = version;
-            option.textContent = version;
-            newVersionSelect.appendChild(option);
-        }
-        if (version === selectedVersion) {
-            inRange = true;
-        }
-    });
-}
-
-var currentUpdates = [];
-
-function displayUpdateLog(updateData, version) {
-    const updateLogContainer = document.getElementById("update-log");
-    updateLogContainer.innerHTML = "";
-
-    const updates = updateData[version];
-    if (updates.length > 0) {
-		updates.sort(comparePages);
-		currentUpdates = updates;
-		displayCurrentUpdates();
-    }
-}
-
-function compareUpdateLog(updateData, oldVersion, newVersion) {
-    const versionsToShow = getVersionRange(updateData, oldVersion, newVersion);
-	const allUpdates = [];
-
-    versionsToShow.forEach(version => {
-        const updates = updateData[version];
-        if (updates.length > 0) {
-            allUpdates.push(...updates);
-        }
-    });
-
-    if (allUpdates.length > 0) {
-		allUpdates.sort(comparePages);
-		currentUpdates = allUpdates;
-		displayCurrentUpdates();
-	}
-}
-
-function displayCurrentUpdates(){
-    const updateLogContainer = document.getElementById("update-log");
-    updateLogContainer.innerHTML = "";
-    currentUpdates.forEach(update => appendUpdateLog(updateLogContainer, update));
-}
-
-function appendUpdateLog(container, update) {
-	if (!toggleShowAllUpdates.checked && update.type === 0) {
-        return;
-    }
-	
-    const updateElement = document.createElement("div");
-    updateElement.classList.add("update-version");
-    updateElement.classList.add(`risk-${update.type}`);
-
-    const typeElement = document.createElement("div");
-    typeElement.classList.add("update-type");
-	typeElement.innerHTML = `<i class="fas fa-${update.type ? 'exclamation' : 'ghost'}"></i>`;
-    updateElement.appendChild(typeElement);
-	
-    const pageElement = document.createElement("div");
-    pageElement.classList.add("page-number");
-    pageElement.innerText = update.page === 0
-    ? `页 ${update.page1}`
-    : `页 ${update.page}`;
-    updateElement.appendChild(pageElement);
-
-    const preUpdate = document.createElement("div");
-    preUpdate.classList.add("update-text");
-    preUpdate.innerText = update.pre;
-    updateElement.appendChild(preUpdate);
-
-    const arrowElement = document.createElement("div");
-    arrowElement.classList.add("arrow");
-	arrowElement.innerHTML = '<i class="fas fa-angle-right"></i>';
-    updateElement.appendChild(arrowElement);
-
-    const postUpdate = document.createElement("div");
-    postUpdate.classList.add("update-text");
-    postUpdate.innerText = update.post;
-    updateElement.appendChild(postUpdate);
-
-    container.appendChild(updateElement);
-}
-
-function getVersionRange(updateData, oldVersion, newVersion) {
-    const versions = Object.keys(updateData)
-        .sort((a, b) => (updateData[a][0] ? a.page || 0 : 0) - (updateData[b][0] ? b.page || 0 : 0));
-    let inRange = oldVersion === "0";
-    const versionsToShow = [];
-
-    for (const version of versions) {
-        if (inRange) {
-            versionsToShow.push(version);
-        }
-        if (version === oldVersion) {
-            inRange = true;
-        }
-        if (version === newVersion) {
-            break;
-        }
-    }
-
-    return versionsToShow;
-}
-
-const toggleShowAllUpdates = document.getElementById("show-all-updates");
-toggleShowAllUpdates.addEventListener("change", function () {
-    displayCurrentUpdates();
-});
-
-function romanToNumber(roman) {
-    const map = { i:1, v:5, x:10, l:50, c:100 };
-    let result = 0, prev = 0;
-
-    roman = roman.toLowerCase();
-    for (let i = roman.length - 1; i >= 0; i--) {
-        const val = map[roman[i]] || 0;
-        if (val < prev) result -= val;
-        else result += val;
-        prev = val;
-    }
-    return result;
+function roman(text) {
+    const values = {i: 1, v: 5, x: 10, l: 50, c: 100, d: 500, m: 1000};
+    const digits = Array.from(text.toLowerCase(), c => values[c] || 0);
+    return digits.reduce((sum, value, i) => sum + (value < digits[i + 1] ? -value : value), 0);
 }
 
 function comparePages(a, b) {
-    if (a.page !== 0 && b.page !== 0) {
-        return a.page - b.page;
-    }
-    if (a.page !== 0) return 1;
-    if (b.page !== 0) return -1;
-    if (a.page1 && b.page1 && /^[ivxlc]+$/i.test(a.page1) && /^[ivxlc]+$/i.test(b.page1)) {
-        return romanToNumber(a.page1) - romanToNumber(b.page1);
+    return a.page - b.page || roman(a.page1 || '') - roman(b.page1 || '');
+}
+
+function init(data) {
+    const keys = Object.keys(data).sort((a, b) =>
+        Number(a === '未公布') - Number(b === '未公布') || a.localeCompare(b, 'zh-CN', {numeric: true}));
+    if (!keys.length) {
+        updates.textContent = '暂无记录';
+        return;
     }
 
-    return 0;
+    function render() {
+        const start = Number(from.value) + 1;
+        const end = Number(to.value);
+        [...versions.children].forEach((button, index) =>
+            button.setAttribute('aria-pressed', index >= start && index <= end));
+        const rows = keys.slice(start, end + 1).flatMap(key => data[key])
+            .filter(item => !important.checked || item.type === 1)
+            .sort(comparePages);
+        updates.replaceChildren();
+        for (const item of rows) {
+            const row = node('div', item.type === 1 ? 'row important' : 'row');
+            row.append(typeBadge(item.type), node('span', 'page', item.page || item.page1),
+                node('span', '', item.pre), node('span', 'arrow', '›'), node('span', '', item.post));
+            updates.append(row);
+        }
+        if (!rows.length) updates.append(node('p', 'muted', '暂无记录'));
+    }
+
+    function selectRange(start, end) {
+        from.value = start;
+        to.replaceChildren();
+        for (let i = start + 1; i < keys.length; i++) to.add(new Option(keys[i], i));
+        to.value = Math.max(start + 1, end);
+        render();
+    }
+
+    from.add(new Option('早期版本', -1));
+    keys.forEach((key, i) => {
+        const button = node('button', '', key);
+        button.onclick = () => {
+            selectRange(i - 1, i);
+            if (updates.getBoundingClientRect().top < 0) window.scrollTo(0, 0);
+        };
+        versions.append(button);
+        if (i < keys.length - 1) from.add(new Option(key, i));
+    });
+    from.onchange = () => selectRange(Number(from.value), Number(to.value));
+    to.onchange = important.onchange = render;
+    selectRange(keys.length - 2, keys.length - 1);
 }
+
+fetch('logs.json', {cache: 'no-cache'}).then(response => response.json()).then(init).catch(() => {
+    updates.textContent = '更新记录加载失败，请刷新重试。';
+});

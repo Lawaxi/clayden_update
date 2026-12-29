@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>提交反馈</title>
+    <link rel="icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../static.css">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="../records.js"></script>
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <header>
+        <div class="inner">
+            <div>
+                <h1><a href="../"><i>有机化学</i>翻译企划</a></h1>
+                <p lang="en">Download the latest version of<br> <i>Organic Chemistry</i> in translation.</p>
+            </div>
+            <nav aria-label="网站导航">
+                <a href="../"><svg aria-hidden="true"><use href="../icons.svg#home"/></svg>返回首页</a>
+                <a href="../logs/"><svg aria-hidden="true"><use href="../icons.svg#history"/></svg>更新记录</a>
+            </nav>
+        </div>
+    </header>
+    <main class="inner">
+        <h2>提交反馈</h2>
+        <form id="feedback" method="post">
+            <fieldset id="fields">
+                <div class="line details">
+                    <div>
+                        <p id="page-label"><label for="page">页码</label></p>
+                        <input id="page" name="page" maxlength="32" autocomplete="off" spellcheck="false" aria-describedby="page-error" required>
+                    </div>
+                    <div>
+                        <label for="pdf-page">PDF 页码</label>
+                        <input id="pdf-page" inputmode="numeric" autocomplete="off" aria-describedby="page-error">
+                    </div>
+                    <div>
+                        <p id="type-label">类型</p>
+                        <div class="options" role="radiogroup" aria-labelledby="type-label">
+                            <label><input type="radio" name="type" value="0" required>一般</label>
+                            <label><input type="radio" name="type" value="1">重要</label>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="location">定位</label>
+                        <input id="location" name="location" maxlength="200" placeholder="第 X 段、蓝框" required>
+                    </div>
+                    <p id="page-error" class="error" role="status" hidden></p>
+                </div>
+                <div class="line">
+                    <div>
+                        <label for="pre">原文</label>
+                        <textarea id="pre" name="pre" rows="4" maxlength="5000" required></textarea>
+                    </div>
+                    <div>
+                        <label for="post">修改</label>
+                        <textarea id="post" name="post" rows="4" maxlength="5000" required></textarea>
+                    </div>
+                </div>
+                <div class="line">
+                    <div>
+                        <label for="name">名字 <small>留空匿名</small></label>
+                        <input id="name" name="name" maxlength="80" autocomplete="nickname">
+                    </div>
+                    <div>
+                        <label for="email">联系邮箱 <small>选填</small></label>
+                        <input id="email" name="email" type="email" autocomplete="email" maxlength="254">
+                    </div>
+                </div>
+                <div class="actions">
+                    <div>
+                        <label for="code">验证码</label>
+                        <div class="verification">
+                            <input id="code" name="code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required>
+                            <button type="button" id="refresh" title="换一张" aria-label="更换验证码">加载中</button>
+                        </div>
+                    </div>
+                    <p id="message" role="status"></p>
+                    <button id="submit" class="primary" disabled>提交</button>
+                </div>
+            </fieldset>
+        </form>
+        <section class="history">
+            <h2>本机提交记录</h2>
+            <div id="local-list"></div>
+        </section>
+    </main>
+    <dialog id="admin" aria-labelledby="admin-title">
+        <div class="dialog-top">
+            <h3 id="admin-title">反馈管理</h3>
+            <button id="close" aria-label="关闭">×</button>
+        </div>
+        <form id="auth" method="post" autocomplete="off">
+            <label for="password">管理密码</label>
+            <input type="password" id="password" required autofocus autocomplete="off">
+            <button class="primary">查看</button>
+        </form>
+        <p id="admin-status" role="status" class="error"></p>
+        <div id="inbox" hidden>
+            <div id="admin-list"></div>
+            <div id="pager">
+                <button id="previous">上一页</button>
+                <span id="current"></span>
+                <button id="next">下一页</button>
+            </div>
+        </div>
+    </dialog>
+</body>
+</html>

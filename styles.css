@@ -1,26 +1,33 @@
-aside#sidebar {
-    float: right;
-    width: 200px;
-    min-height: 504px;
-    padding-left: 20px;
-    font-size: 12px;
-    line-height: 1.3;
-    background: transparent 0 0 no-repeat
+header .inner { padding-block: 50px; }
+header nav a { position: relative; text-align: center; }
+header nav svg { position: absolute; left: 13px; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 256px; gap: 48px; }
+section + section { margin-top: 29px; }
+p + p { margin-top: 10px; }
+.notice h2, .notice p { color: #cb3926; }
+.notice h2::before { color: orange; }
+.source, #disclaimer p { font-size: 14px; color: var(--muted); }
+.group { display: flex; align-items: flex-start; gap: 18px; }
+aside { align-self: start; border-left: 1px solid var(--line); padding-left: 26px; font-size: 14px; }
+dl { display: grid; grid-template-columns: 1fr auto; row-gap: 4px; margin: 13px 0; }
+dd { margin: 0; text-align: right; }
+strong { color: var(--link); }
+aside p + h3, .credit { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 18px; }
+ul { display: grid; grid-template-columns: 1fr 1fr; list-style: none; margin: 10px 0; padding: 0; font-size: 13px; line-height: 2; }
+.credit { color: var(--muted); }
+@media (max-width: 900px) {
+    .group { flex-wrap: wrap; }
+    main { gap: 28px; }
 }
-
-@media only screen and (max-width: 767px) {
-    aside#sidebar {
-        float: none;
-        width: 100%
-    }
-    aside#sidebar {
-        min-height: 0;
-        padding: 20px 0;
-        margin-top: 20px;
-        background-image: none;
-        border-top: solid 1px #ddd
-    }
-    aside#sidebar a.button {
-        display: none
-    }
+@media (max-width: 760px) {
+    header .inner { padding-block: 24px; }
+    header nav a { padding-inline: 32px; }
+    header nav svg { left: 9px; }
+    main { display: block; }
+    aside { border: 0; border-top: 1px solid var(--line); margin-top: 26px; padding: 22px 0 0; }
+    ul { grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); }
+}
+@media (max-width: 439px) {
+    header nav svg { display: none; }
+    header nav a { padding-inline: 10px; }
 }

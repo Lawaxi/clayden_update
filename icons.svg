@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="home" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="history" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v5l3 2"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="m5 15 12-12 4 4-12 12-5 1zM14 6l4 4M13 20h8"/></symbol>
+  <symbol id="type0" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2 18V9a8 8 0 0 1 16 0v9q0 2-2 0l-2-2-3 2.5q-1 1-2 0L6 16l-2 2q-2 2-2 0M5.5 9a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0M11.5 9a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0"/></symbol>
+  <symbol id="type1" viewBox="0 0 20 20"><path d="M8 2h4l-.6 10H8.6z"/><circle cx="10" cy="16" r="2"/></symbol>
+</svg>
